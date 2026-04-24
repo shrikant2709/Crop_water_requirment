@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CWR Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h1>💧 CWR Dashboard</h1>
+
+        <label>Year</label>
+        <select id="year"></select>
+
+        <label>Month</label>
+        <select id="month"></select>
+
+        <button onclick="loadLayer()">Load Map</button>
+
+        <button onclick="playTimeline()">▶ Timeline</button>
+
+        <div class="legend-title">Legend</div>
+        <img id="legend">
+
+        <div class="legend-values">
+            <p><span class="blue"></span> Low (250 - 300 mm)</p>
+            <p><span class="green"></span> Moderate (300 - 350 mm)</p>
+            <p><span class="yellow"></span> Medium (350 - 400 mm)</p>
+            <p><span class="orange"></span> High (400 - 450 mm)</p>
+            <p><span class="red"></span> Very High (> 450 mm)</p>
+        </div>
+
+        <div class="weather-box">
+            <h3>Weather Statistics</h3>
+            <p>Rainfall: <span id="rain">--</span></p>
+            <p>Temperature: <span id="temp">--</span></p>
+            <p>Humidity: <span id="humidity">--</span></p>
+            <p>Wind Speed: <span id="wind">--</span></p>
+        </div>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Layer</h3>
+                <p id="layername">--</p>
+            </div>
+
+            <div class="card">
+                <h3>Avg CWR</h3>
+                <p id="avg">--</p>
+            </div>
+
+            <div class="card">
+                <h3>Status</h3>
+                <p id="status">Normal</p>
+            </div>
+
+        </div>
+
+        <!-- Map -->
+        <div id="map"></div>
+
+        <!-- Chart -->
+        <div class="chart-box">
+            <canvas id="chart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
